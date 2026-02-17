@@ -1,0 +1,116 @@
+<ion-content [fullscreen]="true">
+  
+  <!-- Header -->
+  <div style="padding: 20px 20px 0 20px; display: flex; justify-content: space-between; color: white;">
+    <div style="font-weight: bold; font-size: 18px;">🏪 Merchant</div>
+    <ion-button fill="clear" routerLink="/home" style="--color: white;">
+      <ion-icon name="home-outline" style="font-size: 24px;"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Card Info -->
+  <div class="merchant-card">
+    <h2>Generate QR Code</h2>
+    <p style="font-size: 13px; color: #666; margin-top: 5px;">
+      Buat QR untuk pembayaran
+    </p>
+  </div>
+
+  <!-- Form -->
+  <div style="padding: 20px;">
+    
+    <ion-card>
+      <ion-card-content>
+        
+        <!-- Input Nama Merchant -->
+        <ion-item lines="none">
+          <ion-label position="floating">Nama Merchant</ion-label>
+          <ion-input
+            [(ngModel)]="merchantName"
+            placeholder="Contoh: Warung Bu Yani">
+          </ion-input>
+        </ion-item>
+
+        <!-- Input Harga -->
+        <ion-item lines="none" style="margin-top: 10px;">
+          <ion-label position="floating">Nominal (Rp)</ion-label>
+          <ion-input
+            type="number"
+            [(ngModel)]="harga"
+            placeholder="25000">
+          </ion-input>
+        </ion-item>
+
+        <!-- Tombol Generate -->
+        <ion-button 
+          expand="block" 
+          (click)="generateQR()" 
+          style="margin-top: 20px;">
+          <ion-icon name="qr-code-outline" slot="start"></ion-icon>
+          Generate QR
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Quick Presets -->
+    <div style="margin-top: 15px;">
+      <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Quick Presets:</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <ion-button 
+          size="small" 
+          fill="outline" 
+          (click)="loadPreset('Bakso Pak Kumis', 25000)">
+          Bakso 25k
+        </ion-button>
+        <ion-button 
+          size="small" 
+          fill="outline" 
+          (click)="loadPreset('Warung Makan Bu Yani', 15000)">
+          Warung 15k
+        </ion-button>
+        <ion-button 
+          size="small" 
+          fill="outline" 
+          (click)="loadPreset('Toko Kelontong', 35000)">
+          Toko 35k
+        </ion-button>
+        <ion-button 
+          size="small" 
+          fill="outline" 
+          (click)="loadPreset('Kafe', 45000)">
+          Kafe 45k
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- QR Code Display -->
+    <div *ngIf="qrCodeDataUrl" style="margin-top: 25px;">
+      
+      <div class="qr-display">
+        <img [src]="qrCodeDataUrl" alt="QR Code">
+        
+        <div style="margin-top: 15px; text-align: center;">
+          <h3 style="font-size: 16px; font-weight: bold; color: #333; margin: 0;">
+            {{ merchantName }}
+          </h3>
+          <p style="font-size: 20px; font-weight: bold; color: #118eea; margin: 5px 0 0 0;">
+            Rp {{ harga | number:'1.0-0' }}
+          </p>
+        </div>
+
+        <!-- Tombol Download -->
+        <ion-button 
+          expand="block" 
+          (click)="downloadQR()" 
+          fill="outline"
+          style="margin-top: 15px;">
+          <ion-icon name="download-outline" slot="start"></ion-icon>
+          Download QR
+        </ion-button>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

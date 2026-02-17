@@ -1,0 +1,95 @@
+<ion-content [fullscreen]="true">
+  
+  <!-- Header -->
+  <div style="padding: 20px 20px 0 20px; display: flex; justify-content: space-between; align-items: center; color: white;">
+    <div style="font-weight: bold; font-size: 18px;">💰 DanaKilat</div>
+    <div style="display: flex; gap: 15px; align-items: center;">
+      <ion-button fill="clear" routerLink="/merchant" style="--color: white; margin: 0; --padding-start: 8px; --padding-end: 8px;">
+        <ion-icon name="storefront-outline" style="font-size: 22px;"></ion-icon>
+      </ion-button>
+      <ion-icon name="notifications-outline" style="font-size: 24px;"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Card Saldo -->
+  <div class="saldo-card">
+    <h2>Saldo Aktif</h2>
+    <div class="nominal">Rp {{ saldo | number:'1.0-0' }}</div>
+    
+    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+      <ion-button size="small" shape="round" fill="outline" (click)="isiSaldo()">
+        + Isi Saldo
+      </ion-button>
+      <ion-button size="small" shape="round" fill="outline">
+        - Tarik Saldo
+      </ion-button>
+      <ion-button size="small" shape="round" fill="outline">
+        🔄️ Riwayat
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Menu Grid -->
+  <ion-grid class="menu-grid">
+    <ion-row>
+      <ion-col size="3">
+        <div class="icon-box">
+          <ion-icon name="flash"></ion-icon>
+        </div>
+        <span>Pulsa</span>
+      </ion-col>
+      <ion-col size="3">
+        <div class="icon-box">
+          <ion-icon name="water"></ion-icon>
+        </div>
+        <span>Air</span>
+      </ion-col>
+      <ion-col size="3">
+        <div class="icon-box">
+          <ion-icon name="game-controller"></ion-icon>
+        </div>
+        <span>Games</span>
+      </ion-col>
+      <ion-col size="3">
+        <div class="icon-box">
+          <ion-icon name="apps"></ion-icon>
+        </div>
+        <span>Lainnya</span>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- History Transaksi -->
+  <div style="padding: 20px;">
+    <h3 style="font-size: 16px; font-weight: bold; color: #333;">Transaksi Terbaru</h3>
+    
+    <div *ngIf="history.length === 0" style="text-align: center; padding: 20px; color: #999;">
+      Belum ada transaksi
+    </div>
+
+    <ion-list lines="none" style="background: transparent;">
+      <ion-item *ngFor="let item of history" class="history-item">
+        <ion-icon 
+          [name]="item.type === 'out' ? 'arrow-up-circle' : 'arrow-down-circle'" 
+          [color]="item.type === 'out' ? 'danger' : 'success'" 
+          slot="start">
+        </ion-icon>
+        <ion-label>
+          <h3>{{ item.merchant }}</h3>
+          <p>{{ item.waktu }}</p>
+        </ion-label>
+        <ion-note slot="end" [color]="item.type === 'out' ? 'danger' : 'success'">
+          {{ item.type === 'out' ? '-' : '+' }}Rp {{ item.nominal | number }}
+        </ion-note>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- Tombol Scan Floating -->
+  <ion-fab vertical="bottom" horizontal="center" slot="fixed">
+    <ion-fab-button class="scan-btn" color="primary" (click)="scanQR()">
+      <ion-icon name="scan-outline" style="font-size: 30px;"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
